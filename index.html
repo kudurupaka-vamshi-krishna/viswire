@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viswire | Simulation & Autonomous Mobility Platform</title>
+  <meta name="description" content="Viswire Simulation and Training Private Limited — Hardware-integrated driving simulators, Connected Simulators, Viswire SimX, Autoware/ROS 2, and ADAS Learning Suite.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/viswire-logo.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            viswire: {
+              dark: '#090D16',
+              slate: '#0F1623',
+              card: '#131C2E',
+              amber: '#F59E0B',
+              gold: '#FBBF24'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-[#090D16] text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+  <!-- Top Utility Contact & Social Bar -->
+  <div class="bg-[#060911] border-b border-slate-800/80 text-xs text-slate-400 hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          Est. 2008 • Chennai, India
+        </span>
+        <a href="mailto:info@viswire-placeholder.com" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          info@viswire-placeholder.com
+        </a>
+        <a href="tel:+910000000000" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +91 (000) 000-0000
+        </a>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="https://www.linkedin.com/company/viswire-placeholder" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors flex items-center gap-1.5" aria-label="Viswire LinkedIn">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <span class="text-slate-700">|</span>
+        <a href="https://youtube.com/@viswire-placeholder" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors flex items-center gap-1.5" aria-label="Viswire YouTube">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>YouTube</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Header -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+          <img src="assets/images/viswire-logo.svg" alt="Viswire Simulation and Training Private Limited" class="h-10 w-auto transition-transform duration-200 group-hover:scale-[1.02]">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium" aria-label="Main Navigation">
+          <a href="index.html" data-nav-link class="text-amber-400 font-semibold border-b-2 border-amber-400 pb-1">Home</a>
+          <a href="simulators.html" data-nav-link class="text-slate-300 hover:text-amber-400 transition-colors pb-1">Hardware Simulators</a>
+          <a href="software.html" data-nav-link class="text-slate-300 hover:text-amber-400 transition-colors pb-1">Software &amp; ADAS Suite</a>
+          <a href="connected-mobility.html" data-nav-link class="text-slate-300 hover:text-amber-400 transition-colors pb-1">Connected Simulators</a>
+          <a href="research.html" data-nav-link class="text-slate-300 hover:text-amber-400 transition-colors pb-1">Research &amp; IITs</a>
+          <a href="about.html" data-nav-link class="text-slate-300 hover:text-amber-400 transition-colors pb-1">About</a>
+        </nav>
+
+        <!-- Primary CTA -->
+        <div class="hidden lg:flex items-center space-x-4">
+          <a href="contact.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-amber-500/20">
+            <span>Request Demo / Quote</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="lg:hidden">
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/70 focus:outline-none">
+            <span class="sr-only">Open main menu</span>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B101D] border-b border-slate-800 px-4 pt-2 pb-5 space-y-1.5">
+      <a href="index.html" class="block px-3 py-2 rounded-lg bg-amber-500/15 text-amber-400 font-semibold">Home</a>
+      <a href="simulators.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800/70 hover:text-amber-400">Hardware Simulators</a>
+      <a href="software.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800/70 hover:text-amber-400">Software &amp; ADAS Suite</a>
+      <a href="connected-mobility.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800/70 hover:text-amber-400">Connected Simulators</a>
+      <a href="research.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800/70 hover:text-amber-400">Research &amp; IIT Deployments</a>
+      <a href="about.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800/70 hover:text-amber-400">About Viswire</a>
+      <div class="pt-3 border-t border-slate-800/80 space-y-2 text-xs text-slate-400 px-3">
+        <div>Email: <a href="mailto:info@viswire-placeholder.com" class="text-amber-400">info@viswire-placeholder.com</a></div>
+        <div>Phone: <a href="tel:+910000000000" class="text-amber-400">+91 (000) 000-0000</a></div>
+      </div>
+      <div class="pt-2 px-3">
+        <a href="contact.html" class="block w-full text-center px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm">Request Demo / Lab Quote</a>
+      </div>
+    </div>
+  </header>
+<main>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden bg-blueprint bg-radial-amber pt-16 pb-24 lg:pt-24 lg:pb-32 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono-code uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Simulation &amp; Autonomous Mobility Platform
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+            Bringing Real-World Challenges into the <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-300">World of Simulation.</span>
+          </h1>
+          <p class="text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Since 2008, Viswire has engineered hardware-integrated driving simulators and modular Unity-powered simulation software for <strong class="text-white font-medium">connected mobility, ADAS validation, autonomous driving (Autoware/ROS 2), and human-factors research</strong>—purpose-built for Indian road realities.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="contact.html" class="px-6 py-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-amber-500/25">
+              Request a Demo / Lab Quote
+            </a>
+            <a href="software.html" class="px-6 py-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold text-sm transition-all">
+              Explore Viswire SimX &amp; ADAS
+            </a>
+          </div>
+          <!-- Key Standards Pill Row -->
+          <div class="pt-4 flex flex-wrap items-center gap-2 text-xs font-mono-code text-slate-400">
+            <span class="text-slate-500 mr-1">STANDARDS &amp; STACK:</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900/90 border border-slate-800 text-slate-300">Unity 3D</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900/90 border border-slate-800 text-slate-300">ROS 2 / Autoware</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900/90 border border-slate-800 text-slate-300">ASAM OpenDRIVE 1.9</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900/90 border border-slate-800 text-slate-300">OpenSCENARIO</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900/90 border border-slate-800 text-slate-300">SUMO</span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-[#0F1623] shadow-2xl shadow-amber-500/10">
+            <img src="assets/images/connected-lab.svg" alt="Viswire Connected Simulators & Autonomous Mobility Lab" class="w-full h-auto object-cover">
+            <div class="p-5 bg-gradient-to-t from-[#090D16] via-[#0F1623] to-[#0F1623] border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-xs font-mono-code text-amber-400 mb-1.5">
+                <span>MULTI-MODAL SIL / HIL / HITL ECOSYSTEM</span>
+                <span>EST. 2008</span>
+              </div>
+              <p class="text-sm text-slate-300">
+                Synchronized Car, Motorbike, Bicycle, and Pedestrian VR simulators operating in a unified Indian traffic environment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTITUTIONAL TRUST STRIP -->
+  <section class="bg-[#0B101D] border-b border-slate-800/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-xs font-mono-code uppercase tracking-widest text-slate-400 mb-6">
+        Trusted &amp; Deployed Across Premier Indian Research Institutions
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="px-4 py-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
+          <div class="font-display font-bold text-slate-100 text-base">IIT Bombay</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Transportation Systems Engg.</div>
+        </div>
+        <div class="px-4 py-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
+          <div class="font-display font-bold text-slate-100 text-base">IIT Roorkee</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Civil &amp; Road Safety Lab</div>
+        </div>
+        <div class="px-4 py-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
+          <div class="font-display font-bold text-slate-100 text-base">IIT Kharagpur</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Multi-Modal Mobility Lab</div>
+        </div>
+        <div class="px-4 py-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
+          <div class="font-display font-bold text-slate-100 text-base">IIT Hyderabad</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Connected &amp; Autonomous Lab</div>
+        </div>
+        <div class="px-4 py-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-center col-span-2 sm:col-span-1">
+          <div class="font-display font-bold text-slate-100 text-base">IIT (BHU) Varanasi</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Human Factors &amp; Traffic Lab</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUAL PILLAR ARCHITECTURE: HARDWARE + SOFTWARE -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-xs font-mono-code uppercase tracking-widest text-amber-400">End-to-End Simulation Ecosystem</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Hardware Fidelity Meets Modular Software Intelligence</h2>
+      <p class="text-slate-400 mt-3 text-base">
+        Unlike pure software sandboxes or rigid legacy trainers, Viswire integrates physical cockpit hardware with open-standard Unity simulation engines, ADAS plugins, and ROS 2 / Autoware interfaces.
+      </p>
+    </div>
+
+    <!-- Configurable Software Modules Highlight -->
+    <div class="mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+          Configurable Software &amp; ADAS Platform Modules
+        </h3>
+        <a href="software.html" class="text-sm font-semibold text-amber-400 hover:text-amber-300">Full Architecture &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Module 1: Viswire SimX -->
+        <div class="tech-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-xs font-mono-code bg-amber-500/15 text-amber-400 border border-amber-500/30">CORE ENGINE</span>
+              <span class="text-xs text-slate-500 font-mono-code">Unity 3D + SUMO</span>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-2">Viswire SimX</h4>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Modular driving simulation and validation engine supporting ASAM OpenDRIVE road imports, OpenSCENARIO event execution, Python/C# APIs, deterministic replay, and automated KPI reporting.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-medium">Commercial CARLA/Unity Alternative</span>
+            <a href="software.html#viswire-simx" class="text-amber-400 hover:underline font-semibold">Specs &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Module 2: Viswire AD -->
+        <div class="tech-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-xs font-mono-code bg-amber-500/15 text-amber-400 border border-amber-500/30">AUTONOMOUS STACK</span>
+              <span class="text-xs text-slate-500 font-mono-code">ROS 2 + Autoware</span>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-2">Viswire AD (Autoware Bridge)</h4>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Closed-loop autonomous driving testbed linking simulated Camera, LiDAR, Radar, GNSS, and IMU sensors to Autoware via ROS 2, complete with Lanelet2 and point-cloud map pipelines.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-medium">Perception, Planning &amp; Control</span>
+            <a href="software.html#viswire-ad" class="text-amber-400 hover:underline font-semibold">Specs &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Module 3: Viswire ADAS Learning Suite -->
+        <div class="tech-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-xs font-mono-code bg-amber-500/15 text-amber-400 border border-amber-500/30">EDUCATION &amp; LABS</span>
+              <span class="text-xs text-slate-500 font-mono-code">10+ ADAS Plugins</span>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-2">Viswire ADAS Learning Suite</h4>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Plug-and-play classroom and lab suite for FCW, AEB, ACC, LDW, LKA, BSD, and Pedestrian Warning—featuring an Instructor Console with deliberate sensor fault-injection and live student telemetry.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-medium">Colleges &amp; OEM Training</span>
+            <a href="software.html#adas-suite" class="text-amber-400 hover:underline font-semibold">Specs &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hardware Simulators Grid -->
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+          Multi-Modal Hardware Simulators
+        </h3>
+        <a href="simulators.html" class="text-sm font-semibold text-amber-400 hover:text-amber-300">Compare All Hardware &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a href="simulators.html#car-simulator" class="tech-card rounded-2xl overflow-hidden group">
+          <img src="assets/images/car-simulator.svg" alt="Car Driving Simulator" class="w-full h-40 object-cover border-b border-slate-800">
+          <div class="p-5">
+            <div class="text-xs font-mono-code text-amber-400 mb-1">4-ACTUATOR 3-DOF</div>
+            <h4 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Car Driving Simulator</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Open-cockpit cab, force-feedback steering, ABC pedals, multi-screen + VR + eye tracker.</p>
+          </div>
+        </a>
+
+        <a href="simulators.html#motorbike-simulator" class="tech-card rounded-2xl overflow-hidden group">
+          <img src="assets/images/motorbike-simulator.svg" alt="Motorbike Simulator" class="w-full h-40 object-cover border-b border-slate-800">
+          <div class="p-5">
+            <div class="text-xs font-mono-code text-amber-400 mb-1">REAL OEM FRAME</div>
+            <h4 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Motorbike Simulator</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Full motorcycle chassis with clutch, dual brakes, indicators, 40"+ LED &amp; 360° VR headset.</p>
+          </div>
+        </a>
+
+        <a href="simulators.html#bicycle-simulator" class="tech-card rounded-2xl overflow-hidden group">
+          <img src="assets/images/bicycle-simulator.svg" alt="Bicycle Simulator" class="w-full h-40 object-cover border-b border-slate-800">
+          <div class="p-5">
+            <div class="text-xs font-mono-code text-amber-400 mb-1">SMART STEERING &amp; LOAD</div>
+            <h4 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Bicycle Simulator</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Adult bicycle on fast-fixing clamp, handlebar angle sensor, magnetic resistance &amp; 3-screen VR.</p>
+          </div>
+        </a>
+
+        <a href="simulators.html#pedestrian-simulator" class="tech-card rounded-2xl overflow-hidden group">
+          <img src="assets/images/pedestrian-simulator.svg" alt="Pedestrian Simulator" class="w-full h-40 object-cover border-b border-slate-800">
+          <div class="p-5">
+            <div class="text-xs font-mono-code text-amber-400 mb-1">VR MOTION TREADMILL</div>
+            <h4 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Pedestrian Simulator</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Gait-independent motion platform tracking speed, rotation &amp; height with spatial audio + VR.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE DIFFERENTIATORS BANNER -->
+  <section class="bg-[#0F1623] border-y border-slate-800/80 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-mono-code uppercase tracking-widest text-amber-400">Why Choose Viswire</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Built for Operational Deployment &amp; Indian Road Complexity</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="p-5 rounded-xl bg-[#090D16] border border-slate-800">
+          <div class="text-amber-400 font-mono-code text-sm font-bold mb-2">01 / HARDWARE</div>
+          <h3 class="text-base font-bold text-white mb-2">Hardware-Integrated</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Turnkey steering wheels, pedals, motion bases, instrument clusters, and multi-station rigs—ready out of the box.</p>
+        </div>
+        <div class="p-5 rounded-xl bg-[#090D16] border border-slate-800">
+          <div class="text-amber-400 font-mono-code text-sm font-bold mb-2">02 / INDIAN ROADS</div>
+          <h3 class="text-base font-bold text-white mb-2">India-Specific Scenarios</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Mixed heterogeneous traffic featuring cars, two-wheelers, auto-rickshaws, buses, and unpredictable pedestrian crossings.</p>
+        </div>
+        <div class="p-5 rounded-xl bg-[#090D16] border border-slate-800">
+          <div class="text-amber-400 font-mono-code text-sm font-bold mb-2">03 / V2X NETWORK</div>
+          <h3 class="text-base font-bold text-white mb-2">Connected Multi-Vehicle</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Synchronized V2V, V2I, and V2P interactions linking car, motorcycle, and pedestrian simulators in real time.</p>
+        </div>
+        <div class="p-5 rounded-xl bg-[#090D16] border border-slate-800">
+          <div class="text-amber-400 font-mono-code text-sm font-bold mb-2">04 / SDAAS</div>
+          <h3 class="text-base font-bold text-white mb-2">Scenario as a Service</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Custom digital-twin road corridors, intersections, and edge-case test scenarios engineered to your specifications.</p>
+        </div>
+        <div class="p-5 rounded-xl bg-[#090D16] border border-slate-800">
+          <div class="text-amber-400 font-mono-code text-sm font-bold mb-2">05 / ANALYTICS</div>
+          <h3 class="text-base font-bold text-white mb-2">Automated Validation</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Deterministic playback and automated KPI reports covering Time-to-Collision (TTC), braking distance, and lane discipline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="rounded-3xl bg-gradient-to-r from-[#131C2E] via-[#172238] to-[#131C2E] border border-amber-500/30 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="max-w-2xl space-y-3">
+        <span class="text-xs font-mono-code uppercase tracking-widest text-amber-400">Custom Lab &amp; Software Configuration</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Ready to Establish an AR/VR, ADAS, or Connected Mobility Lab?</h2>
+        <p class="text-slate-300 text-base">
+          Configure a turnkey multi-modal simulator laboratory or license Viswire SimX, Viswire AD, and the ADAS Learning Suite for your institution or R&amp;D team.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+        <a href="contact.html" class="px-7 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm text-center transition-all shadow-lg shadow-amber-500/20">
+          Request Lab Quote
+        </a>
+        <a href="research.html" class="px-7 py-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm text-center transition-all">
+          View IIT Case Studies
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+  <!-- Global Footer -->
+  <footer class="bg-[#060911] border-t border-slate-800/80 text-slate-400 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <a href="index.html" class="inline-block">
+            <img src="assets/images/viswire-logo.svg" alt="Viswire Logo" class="h-9 w-auto">
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            <strong class="text-slate-200">Viswire Simulation and Training Private Limited</strong> — Bringing real-world challenges into the world of simulation since 2008.
+          </p>
+          <p class="text-xs text-slate-500">
+            36 Madhava Road, Mahalingapuram,<br>Chennai – 600034, Tamil Nadu, India
+          </p>
+          <div class="flex items-center space-x-3 pt-1">
+            <a href="https://www.linkedin.com/company/viswire-placeholder" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/60 hover:text-amber-400 flex items-center justify-center transition-colors" aria-label="LinkedIn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://youtube.com/@viswire-placeholder" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/60 hover:text-amber-400 flex items-center justify-center transition-colors" aria-label="YouTube">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://github.com/viswire-placeholder" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/60 hover:text-amber-400 flex items-center justify-center transition-colors" aria-label="GitHub">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hardware Simulators -->
+        <div>
+          <h4 class="text-sm font-semibold text-slate-100 uppercase tracking-wider mb-4">Hardware Simulators</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="simulators.html#car-simulator" class="hover:text-amber-400 transition-colors">Car Driving Simulator (3-DOF)</a></li>
+            <li><a href="simulators.html#motorbike-simulator" class="hover:text-amber-400 transition-colors">Motorbike Simulator</a></li>
+            <li><a href="simulators.html#bicycle-simulator" class="hover:text-amber-400 transition-colors">Bicycle Simulator</a></li>
+            <li><a href="simulators.html#pedestrian-simulator" class="hover:text-amber-400 transition-colors">Pedestrian VR Treadmill</a></li>
+            <li><a href="connected-mobility.html" class="hover:text-amber-400 transition-colors">Connected Simulators Lab</a></li>
+          </ul>
+        </div>
+
+        <!-- Software & Modules -->
+        <div>
+          <h4 class="text-sm font-semibold text-slate-100 uppercase tracking-wider mb-4">Software &amp; Modules</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="software.html#viswire-simx" class="hover:text-amber-400 transition-colors">Viswire SimX Core Engine</a></li>
+            <li><a href="software.html#viswire-ad" class="hover:text-amber-400 transition-colors">Viswire AD (Autoware / ROS 2)</a></li>
+            <li><a href="software.html#adas-suite" class="hover:text-amber-400 transition-colors">Viswire ADAS Learning Suite</a></li>
+            <li><a href="software.html#sdaas" class="hover:text-amber-400 transition-colors">Scenario Dev as a Service (SDaaS)</a></li>
+            <li><a href="research.html" class="hover:text-amber-400 transition-colors">Academic &amp; IIT Deployments</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Inquiries -->
+        <div>
+          <h4 class="text-sm font-semibold text-slate-100 uppercase tracking-wider mb-4">Direct Contact</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div>
+                <div class="text-xs text-slate-500">General &amp; Sales</div>
+                <a href="mailto:info@viswire-placeholder.com" class="text-slate-200 hover:text-amber-400">info@viswire-placeholder.com</a>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              <div>
+                <div class="text-xs text-slate-500">Academic &amp; Lab Quotes</div>
+                <a href="mailto:labs@viswire-placeholder.com" class="text-slate-200 hover:text-amber-400">labs@viswire-placeholder.com</a>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <div>
+                <div class="text-xs text-slate-500">Phone / WhatsApp</div>
+                <a href="tel:+910000000000" class="text-slate-200 hover:text-amber-400">+91 (000) 000-0000</a>
+              </div>
+            </li>
+          </ul>
+          <div class="mt-5">
+            <a href="contact.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300">
+              <span>Request a Demo / Lab Quote</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800/80 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2008–2026 Viswire Simulation and Training Private Limited. All rights reserved.</p>
+        <div class="flex items-center space-x-6">
+          <a href="about.html" class="hover:text-slate-300">Company Profile</a>
+          <a href="research.html" class="hover:text-slate-300">Publications</a>
+          <a href="contact.html" class="hover:text-slate-300">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
