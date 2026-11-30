@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 90" fill="none">
+  <!-- Outer Hexagon -->
+  <polygon points="45,8 78,27 78,63 45,82 12,63 12,27" fill="#F59E0B" stroke="#090D16" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner Hexagon -->
+  <polygon points="45,22 65,33.5 65,56.5 45,68 25,56.5 25,33.5" fill="#FBBF24" stroke="#090D16" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Brand Wordmark -->
+  <text x="98" y="58" font-family="'Space Grotesk', 'Inter', sans-serif" font-weight="700" font-size="42" letter-spacing="4" fill="#F8FAFC">VISWIRE</text>
+</svg>
